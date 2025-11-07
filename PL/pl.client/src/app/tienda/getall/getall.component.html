@@ -1,0 +1,36 @@
+<h1 class="fw-bold text-center">{{titulo}}</h1>
+
+<div class="d-flex gap-2 mb-3">
+  <button class="btn btn-primary" (click)="add()">Nueva</button>
+  <button class="btn btn-success" (click)="addQuick()">Añadir</button>
+</div>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-borderless table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Id</th>
+        <th>Sucursal</th>
+        <th>Calle</th>
+        <th>No. Int</th>
+        <th>Colonia</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tiendas">
+        <td>{{ t.idTienda ?? t.IdTienda }}</td>
+        <td>{{ t.sucursal ?? t.Sucursal }}</td>
+        <td>{{ t.calle ?? t.Direccion?.Calle }}</td>
+        <td>{{ t.numeroInterior ?? t.Direccion?.NumeroInterior }}</td>
+        <td>{{ t.colonia?.nombre ?? t.Direccion?.Colonia?.Nombre }}</td>
+        <td>
+          <button class="btn btn-secondary btn-sm me-2" (click)="edit(t.idTienda ?? t.IdTienda)">Editar</button>
+          <button class="btn btn-outline-danger btn-sm" (click)="delete(t.idTienda ?? t.IdTienda)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,46 @@
+<h1 class="fw-bold text-center">{{titulo}}</h1>
+
+<div class="d-flex gap-2 mb-3">
+  <button class="btn btn-primary me-2" (click)="add()">Nuevo</button>
+
+  <input class="form-control w-auto" placeholder="Nombre" [(ngModel)]="addNombre" name="addNombre">
+  <input class="form-control w-auto" placeholder="Apellido paterno" [(ngModel)]="addApellidoPaterno" name="addApellidoPaterno">
+  <input class="form-control w-auto" placeholder="Apellido materno" [(ngModel)]="addApellidoMaterno" name="addApellidoMaterno">
+  <button class="btn btn-success" (click)="addQuick()">Añadir</button>
+</div>
+
+<div *ngIf="clientes.length === 0" class="alert alert-danger">No se encontraron clientes</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-borderless table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Apellido paterno</th>
+        <th>Apellido materno</th>
+        <th>Calle</th>
+        <th>No. Ext</th>
+        <th>No. Int</th>
+        <th>Colonia</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes">
+        <td>{{ c.IdCliente }}</td>
+        <td>{{ c.Nombre }}</td>
+        <td>{{ c.ApellidoPaterno }}</td>
+        <td>{{ c.ApellidoMaterno }}</td>
+        <td>{{ c.Direccion?.Calle }}</td>
+        <td>{{ c.Direccion?.NumeroExterior }}</td>
+        <td>{{ c.Direccion?.NumeroInterior }}</td>
+        <td>{{ c.Direccion?.Colonia?.Nombre }}</td>
+        <td>
+          <button class="btn btn-secondary btn-sm me-2" (click)="update(c.IdCliente)">Editar</button>
+          <button class="btn btn-outline-danger btn-sm" (click)="delete(c.IdCliente)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

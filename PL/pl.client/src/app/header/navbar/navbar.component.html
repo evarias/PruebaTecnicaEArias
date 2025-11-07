@@ -1,0 +1,42 @@
+<!--<nav class="navbar navbar-expand navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Login</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" routerLink="/cliente">Clientes</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/articulo">Artículos</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/tienda">Tiendas</a></li>
+    </ul>
+  </div>
+</nav>-->
+
+<nav class="navbar navbar-expand navbar-dark bg-dark">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/">MiTienda</a>
+
+
+    <ul class="navbar-nav me-auto" *ngIf="isAuthenticated">
+      <li class="nav-item"><a class="nav-link" routerLink="/cliente" routerLinkActive="active">Clientes</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/articulo" routerLinkActive="active">Artículos</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/tienda" routerLinkActive="active">Tiendas</a></li>
+    </ul>
+
+
+    <ul class="navbar-nav ms-auto align-items-center">
+   
+      <li class="nav-item me-2" *ngIf="isAuthenticated">
+        <a class="nav-link d-flex align-items-center" routerLink="/carrito" routerLinkActive="active">
+          <span class="me-1">Carrito</span>
+          <span class="badge bg-primary">{{ carritoCount }}</span>
+        </a>
+      </li>
+
+      <li class="nav-item" *ngIf="!isAuthenticated">
+        <a class="nav-link" routerLink="/">Login</a>
+      </li>
+      <li class="nav-item" *ngIf="isAuthenticated">
+        <a class="nav-link text-danger" (click)="logout()">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
